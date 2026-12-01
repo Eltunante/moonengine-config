@@ -1,0 +1,39 @@
+name: MOONENGINE Daily Canary & Signed Config
+
+on:
+  schedule:
+    # Runs once a day at 04:15 UTC (free tier, ~15 seconds/day)
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run YouTube Canary & Sign engine-config.json
+        env:
+          MOONENGINE_CONFIG_PRIVATE_KEY: ${{ secrets.MOONENGINE_CONFIG_PRIVATE_KEY }}
+        run: node scripts/canary.mjs --out docs/engine-config.json
+
+      - name: Publish updated signed config to GitHub Pages (/docs)
+        run: |
+          git config user.name "moonengine-canary[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/engine-config.json
+          if git diff --cached --quiet; then
+            echo "No changes to engine-config.json"
+          else
+            git commit -m "chore(canary): update signed engine-config.json"
+            git push
+          fi
