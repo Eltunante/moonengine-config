@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "algorithm": "ECDSA-P256-SHA256",
+  "payloadBase64": "eyJzY2hlbWEiOjEsImlzc3VlZEF0IjoxNzk2MDk1ODExODM3LCJpc3N1ZWRBdElzbyI6IjIwMjYtMTItMDFUMDM6MzA6MTEuODM3WiIsIm1pblJlY29tbWVuZGVkVmVyc2lvbiI6IjEuNSIsImFuZHJvaWQiOnsiaHlicmlkRW5hYmxlZCI6dHJ1ZSwidmlzaW9uT3NDbGllbnRWZXJzaW9uIjoiMS4wMiIsInZpc2lvbk9zRGV2aWNlTW9kZWwiOiJSZWFsaXR5RGV2aWNlMTQsMSIsInZpc2lvbk9zT3NWZXJzaW9uIjoiMjUuNi4wLjIzTzQ3MSIsImNpcmN1aXRCcmVha2VyVGhyZXNob2xkIjoyLCJjaXJjdWl0QnJlYWtlckNvb2xkb3duTXMiOjkwMDAwMH0sIndpbmRvd3MiOnsiaHlicmlkRW5hYmxlZCI6dHJ1ZSwiYW5kcm9pZENsaWVudFZlcnNpb24iOiIyMC4xMC4zOCIsImNpcmN1aXRCcmVha2VyVGhyZXNob2xkIjoyLCJjaXJjdWl0QnJlYWtlckNvb2xkb3duTXMiOjkwMDAwMH0sInVwc3RyZWFtIjp7Inl0ZGxwTGF0ZXN0IjoiMjAyNi4xMS4yMyIsIm5ld1BpcGVFeHRyYWN0b3JMYXRlc3RTaGEiOiI4OTRhZTk3In0sImNhbmFyeSI6eyJjaGVja2VkQXQiOiIyMDI2LTEyLTAxVDAzOjMwOjExLjgzN1oiLCJ2aXNpb25Pc1Bhc3NlZCI6IjMvMyIsIndpbmRvd3MybWJQYXNzZWQiOiIzLzMiLCJzdGF0dXMiOiJPSyJ9fQ==",
+  "signature": "MEYCIQDA3QRVmjj+t945KCNtkvxHSS87IxBGTdgCBGYPF2+2hQIhAMdB6Ju786nMcNWerskGn57gCcsop5TMpxCnHaDi0Uyg",
+  "preview": {
+    "schema": 1,
+    "issuedAt": 1796095811837,
+    "issuedAtIso": "2026-12-01T03:30:11.837Z",
+    "minRecommendedVersion": "1.5",
+    "android": {
+      "hybridEnabled": true,
+      "visionOsClientVersion": "1.02",
+      "visionOsDeviceModel": "RealityDevice14,1",
+      "visionOsOsVersion": "25.6.0.23O471",
+      "circuitBreakerThreshold": 2,
+      "circuitBreakerCooldownMs": 900000
+    },
+    "windows": {
+      "hybridEnabled": true,
+      "androidClientVersion": "20.10.38",
+      "circuitBreakerThreshold": 2,
+      "circuitBreakerCooldownMs": 900000
+    },
+    "upstream": {
+      "ytdlpLatest": "2026.11.23",
+      "newPipeExtractorLatestSha": "894ae97"
+    },
+    "canary": {
+      "checkedAt": "2026-12-01T03:30:11.837Z",
+      "visionOsPassed": "3/3",
+      "windows2mbPassed": "3/3",
+      "status": "OK"
+    }
+  }
+}
