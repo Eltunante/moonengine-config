@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "algorithm": "ECDSA-P256-SHA256",
-  "payloadBase64": "eyJzY2hlbWEiOjEsImlzc3VlZEF0IjoxNzk2NjIxMjI2NzMyLCJpc3N1ZWRBdElzbyI6IjIwMjYtMTItMDdUMDU6Mjc6MDYuNzMyWiIsIm1pblJlY29tbWVuZGVkVmVyc2lvbiI6IjEuNSIsImFuZHJvaWQiOnsiaHlicmlkRW5hYmxlZCI6dHJ1ZSwidmlzaW9uT3NDbGllbnRWZXJzaW9uIjoiMS4wMiIsInZpc2lvbk9zRGV2aWNlTW9kZWwiOiJSZWFsaXR5RGV2aWNlMTQsMSIsInZpc2lvbk9zT3NWZXJzaW9uIjoiMjUuNi4wLjIzTzQ3MSIsImNpcmN1aXRCcmVha2VyVGhyZXNob2xkIjoyLCJjaXJjdWl0QnJlYWtlckNvb2xkb3duTXMiOjkwMDAwMH0sIndpbmRvd3MiOnsiaHlicmlkRW5hYmxlZCI6dHJ1ZSwiYW5kcm9pZENsaWVudFZlcnNpb24iOiIyMC4xMC4zOCIsImNpcmN1aXRCcmVha2VyVGhyZXNob2xkIjoyLCJjaXJjdWl0QnJlYWtlckNvb2xkb3duTXMiOjkwMDAwMH0sInVwc3RyZWFtIjp7Inl0ZGxwTGF0ZXN0IjoiMjAyNi4xMi4wNiIsIm5ld1BpcGVFeHRyYWN0b3JMYXRlc3RTaGEiOiI4OTRhZTk3In0sImNhbmFyeSI6eyJjaGVja2VkQXQiOiIyMDI2LTEyLTA3VDA1OjI3OjA2LjczMloiLCJ2aXNpb25Pc1Bhc3NlZCI6IjEvMyIsIndpbmRvd3MybWJQYXNzZWQiOiIxLzMiLCJzdGF0dXMiOiJPSyJ9fQ==",
-  "signature": "MEUCIQCYjXEeDFIqhlBVE/1iN3X1RAJ6Lp5VrNdqTSaEg/ppSQIgI9P+rIHf+otMzDR2YIoNOyRV2SWqBnEOtgQrpTLL4bI=",
+  "payloadBase64": "eyJzY2hlbWEiOjEsImlzc3VlZEF0IjoxNzk2NzA3MDE2MDgyLCJpc3N1ZWRBdElzbyI6IjIwMjYtMTItMDhUMDU6MTY6NTYuMDgyWiIsIm1pblJlY29tbWVuZGVkVmVyc2lvbiI6IjEuNSIsImFuZHJvaWQiOnsiaHlicmlkRW5hYmxlZCI6dHJ1ZSwidmlzaW9uT3NDbGllbnRWZXJzaW9uIjoiMS4wMiIsInZpc2lvbk9zRGV2aWNlTW9kZWwiOiJSZWFsaXR5RGV2aWNlMTQsMSIsInZpc2lvbk9zT3NWZXJzaW9uIjoiMjUuNi4wLjIzTzQ3MSIsImNpcmN1aXRCcmVha2VyVGhyZXNob2xkIjoyLCJjaXJjdWl0QnJlYWtlckNvb2xkb3duTXMiOjkwMDAwMH0sIndpbmRvd3MiOnsiaHlicmlkRW5hYmxlZCI6dHJ1ZSwiYW5kcm9pZENsaWVudFZlcnNpb24iOiIyMC4xMC4zOCIsImNpcmN1aXRCcmVha2VyVGhyZXNob2xkIjoyLCJjaXJjdWl0QnJlYWtlckNvb2xkb3duTXMiOjkwMDAwMH0sInVwc3RyZWFtIjp7Inl0ZGxwTGF0ZXN0IjoiMjAyNi4xMi4wNiIsIm5ld1BpcGVFeHRyYWN0b3JMYXRlc3RTaGEiOiI4OTRhZTk3In0sImNhbmFyeSI6eyJjaGVja2VkQXQiOiIyMDI2LTEyLTA4VDA1OjE2OjU2LjA4MloiLCJ2aXNpb25Pc1Bhc3NlZCI6IjEvMyIsIndpbmRvd3MybWJQYXNzZWQiOiIxLzMiLCJzdGF0dXMiOiJPSyJ9fQ==",
+  "signature": "MEUCIATK/o6EulVNFEdCLhixbgeFj7U43bWQzfCUuddj7UIFAiEAo8K7g8AwcjqAIRrwCeHQd4jkNr7i3hulYNg/gB7wmjU=",
   "preview": {
     "schema": 1,
-    "issuedAt": 1796621226732,
-    "issuedAtIso": "2026-12-07T05:27:06.732Z",
+    "issuedAt": 1796707016082,
+    "issuedAtIso": "2026-12-08T05:16:56.082Z",
     "minRecommendedVersion": "1.5",
     "android": {
       "hybridEnabled": true,
@@ -27,7 +27,7 @@
       "newPipeExtractorLatestSha": "894ae97"
     },
     "canary": {
-      "checkedAt": "2026-12-07T05:27:06.732Z",
+      "checkedAt": "2026-12-08T05:16:56.082Z",
       "visionOsPassed": "1/3",
       "windows2mbPassed": "1/3",
       "status": "OK"
