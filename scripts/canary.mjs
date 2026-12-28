@@ -248,12 +248,34 @@ async function main() {
   const androidHybridOk = visionOkCount >= 1;
   const windowsHybridOk = androidOkCount >= 1;
 
-  // Note: GitHub Actions cloud runner IPs occasionally receive LOGIN_REQUIRED from YouTube.
-  // Only disable VisionOS automatically if YouTube actively returns a structural break
-  // (e.g., NO_SABR_URL or HTTP_400/404) rather than datacenter LOGIN_REQUIRED.
+  // Note: GitHub Actions cloud runner IPs occasionally receive LOGIN_REQUIRED, HTTP 429,
+  // or transient network/5xx failures from YouTube. Only disable hybrid paths automatically
+  // if YouTube actively returns a structural break rather than cloud-IP or transient errors.
+  const isTransientOrCloudIpStatus = (status) => {
+    const s = String(status || '');
+    return (
+      s === 'LOGIN_REQUIRED' ||
+      s === 'NO_VISITOR' ||
+      s === 'HTTP_0' ||
+      s === 'HTTP_429' ||
+      /^HTTP_5\d\d$/.test(s)
+    );
+  };
+
   const visionStructuralBreak =
     !androidHybridOk &&
-    visionResults.every((r) => r.playStatus !== 'LOGIN_REQUIRED' && r.playStatus !== 'NO_VISITOR');
+    visionResults.every((r) => !isTransientOrCloudIpStatus(r.playStatus));
+
+  const windowsStructuralBreak =
+    !windowsHybridOk &&
+    androidResults.every(
+      (r) =>
+        !isTransientOrCloudIpStatus(r.playStatus) &&
+        r.headStatus !== 0 &&
+        r.headStatus !== 429 &&
+        r.deep2mbStatus !== 0 &&
+        r.deep2mbStatus !== 429
+    );
 
   const now = new Date();
   const payload = {
@@ -270,7 +292,7 @@ async function main() {
       circuitBreakerCooldownMs: 15 * 60 * 1000,
     },
     windows: {
-      hybridEnabled: windowsHybridOk || androidResults.some((r) => r.playStatus === 'LOGIN_REQUIRED'),
+      hybridEnabled: !windowsStructuralBreak,
       androidClientVersion: ANDROID_CLIENT.clientVersion,
       circuitBreakerThreshold: 2,
       circuitBreakerCooldownMs: 15 * 60 * 1000,
@@ -283,7 +305,15 @@ async function main() {
       checkedAt: now.toISOString(),
       visionOsPassed: `${visionOkCount}/${TEST_VIDEOS.length}`,
       windows2mbPassed: `${androidOkCount}/${TEST_VIDEOS.length}`,
-      status: androidHybridOk ? 'OK' : visionStructuralBreak ? 'DEGRADED_AUTO_DISABLED' : 'CLOUD_IP_LOGIN_REQUIRED',
+      visionOsStatuses: visionResults.map((r) => r.playStatus),
+      windowsStatuses: androidResults.map((r) =>
+        r.playStatus === 'OK' ? `OK:${r.headStatus}/${r.deep2mbStatus}` : r.playStatus
+      ),
+      status: androidHybridOk
+        ? 'OK'
+        : visionStructuralBreak
+          ? 'DEGRADED_AUTO_DISABLED'
+          : 'CLOUD_IP_OR_TRANSIENT',
     },
   };
 
