@@ -12,7 +12,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const TEST_VIDEOS = ['dQw4w9WgXcQ', '9bZkp7q19f0', 'jNQXAC9IVRw'];
+const TEST_VIDEOS = ['dQw4w9WgXcQ', '9bZkp7q19f0', 'jNQXAC9IVRw', 'U5HAEzEk8QM'];
+const SEARCH_PROBES = [
+  { label: 'normal', query: 'rammstein du hast' },
+  { label: 'ageGated', query: 'rammstein pussy' },
+];
 const VISIONOS_CLIENT = {
   clientName: 'VISIONOS',
   clientVersion: process.env.VISIONOS_CLIENT_VERSION || '1.02',
@@ -208,6 +212,45 @@ async function probeAndroidMultiRange(videoId) {
   };
 }
 
+async function probeSearch(query) {
+  const start = Date.now();
+  const payload = {
+    context: {
+      client: {
+        clientName: 'WEB',
+        clientVersion: '2.20250101.00.00',
+        hl: 'es',
+        gl: 'ES',
+      },
+    },
+    query,
+  };
+  const res = await fetchJson('https://www.youtube.com/youtubei/v1/search?prettyPrint=false', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const ms = Date.now() - start;
+  const sections = res.json?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || [];
+  let videoCount = 0;
+  let ageGatePromo = false;
+  for (const s of sections) {
+    for (const it of (s?.itemSectionRenderer?.contents || [])) {
+      if (it?.videoRenderer) videoCount++;
+      const promo = (it?.backgroundPromoRenderer?.title?.runs || []).map((r) => r.text).join('');
+      if (/edad|age|sign in|inicia sesi/i.test(promo)) ageGatePromo = true;
+    }
+  }
+  return {
+    query,
+    ms,
+    httpStatus: res.status,
+    videoCount,
+    ageGatePromo,
+    status: videoCount > 0 ? 'OK' : (ageGatePromo ? 'AGE_GATED' : 'EMPTY_OR_BLOCKED'),
+  };
+}
+
 async function fetchUpstreamVersions() {
   const headers = { 'User-Agent': 'MOONENGINE-Canary/1.5', Accept: 'application/vnd.github+json' };
   const [ytdlp, npe] = await Promise.all([
@@ -231,7 +274,8 @@ function loadPrivateKeyPem() {
 }
 
 async function main() {
-  console.log('[MOONENGINE Canary 1.5] Running live probes...');
+  const dryRun = process.argv.includes('--dry-run');
+  console.log(`[MOONENGINE Canary 1.6] Running live probes${dryRun ? ' (DRY-RUN)' : ''}...`);
   const visitorData = await fetchVisionOsVisitorData();
   const visionResults = [];
   for (const id of TEST_VIDEOS) {
@@ -240,6 +284,10 @@ async function main() {
   const androidResults = [];
   for (const id of TEST_VIDEOS) {
     androidResults.push(await probeAndroidMultiRange(id));
+  }
+  const searchResults = {};
+  for (const sp of SEARCH_PROBES) {
+    searchResults[sp.label] = await probeSearch(sp.query);
   }
   const upstream = await fetchUpstreamVersions();
 
@@ -309,6 +357,8 @@ async function main() {
       windowsStatuses: androidResults.map((r) =>
         r.playStatus === 'OK' ? `OK:${r.headStatus}/${r.deep2mbStatus}` : r.playStatus
       ),
+      searchNormal: `${searchResults.normal.status} (${searchResults.normal.videoCount})`,
+      searchAgeGated: `${searchResults.ageGated.status} (${searchResults.ageGated.videoCount})`,
       status: androidHybridOk
         ? 'OK'
         : visionStructuralBreak
@@ -316,6 +366,16 @@ async function main() {
           : 'CLOUD_IP_OR_TRANSIENT',
     },
   };
+
+  console.log('VisionOS results:', JSON.stringify(visionResults));
+  console.log('Windows 2MB results:', JSON.stringify(androidResults));
+  console.log('Search results:', JSON.stringify(searchResults));
+  console.log('Upstream:', JSON.stringify(upstream));
+
+  if (dryRun) {
+    console.log('Dry-run payload preview:', JSON.stringify(payload.canary, null, 2));
+    return;
+  }
 
   const payloadJson = JSON.stringify(payload);
   const payloadBytes = Buffer.from(payloadJson, 'utf8');
